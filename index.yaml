@@ -2,6 +2,20 @@ apiVersion: v1
 entries:
   factorio:
   - apiVersion: v2
+    appVersion: 2.1.26
+    created: "2026-12-01T20:31:43.964291802Z"
+    description: A Helm Chart for Factorio
+    digest: 1842cfb5cb4b11738b63cf0cb4aeb40e74fa793ece5e265a346178960a43f608
+    maintainers:
+    - email: nolancooper97@gmail.com
+      name: barrelmaker97
+      url: barrelmaker.dev
+    name: factorio
+    type: application
+    urls:
+    - https://github.com/barrelmaker97/charts/releases/download/factorio-0.12.4/factorio-0.12.4.tgz
+    version: 0.12.4
+  - apiVersion: v2
     appVersion: 2.1.25
     created: "2026-11-17T03:00:08.367700845Z"
     description: A Helm Chart for Factorio
@@ -7188,4 +7202,4 @@ entries:
     urls:
     - https://github.com/barrelmaker97/charts/releases/download/website-0.1.0/website-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-01T05:47:09.12861912Z"
+generated: "2026-12-01T20:31:43.965377875Z"
