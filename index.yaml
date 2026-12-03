@@ -5869,6 +5869,20 @@ entries:
     version: 0.1.0
   valheim:
   - apiVersion: v2
+    appVersion: 3.8.15
+    created: "2026-12-03T17:07:45.370066992Z"
+    description: A Helm Chart for Valheim
+    digest: 6d9b88279b3ede4ef0fdc69c30c8441b050ee713db56548d331df1261c8af300
+    maintainers:
+    - email: nolancooper97@gmail.com
+      name: barrelmaker97
+      url: barrelmaker.dev
+    name: valheim
+    type: application
+    urls:
+    - https://github.com/barrelmaker97/charts/releases/download/valheim-0.9.6/valheim-0.9.6.tgz
+    version: 0.9.6
+  - apiVersion: v2
     appVersion: 3.8.14
     created: "2026-12-01T05:47:09.127747837Z"
     description: A Helm Chart for Valheim
@@ -7216,4 +7230,4 @@ entries:
     urls:
     - https://github.com/barrelmaker97/charts/releases/download/website-0.1.0/website-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-01T20:38:54.836805061Z"
+generated: "2026-12-03T17:07:45.370561753Z"
