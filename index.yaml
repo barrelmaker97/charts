@@ -6857,6 +6857,20 @@ entries:
     version: 0.1.1
   website:
   - apiVersion: v2
+    appVersion: 1.31.11-alpine
+    created: "2026-12-10T03:29:36.166991834Z"
+    description: A Helm Chart for a website
+    digest: 706c2696065ae79f96747ccba57eb80bae116aeea58f1f75716657b848ea1d3a
+    maintainers:
+    - email: nolancooper97@gmail.com
+      name: barrelmaker97
+      url: barrelmaker.dev
+    name: website
+    type: application
+    urls:
+    - https://github.com/barrelmaker97/charts/releases/download/website-0.9.4/website-0.9.4.tgz
+    version: 0.9.4
+  - apiVersion: v2
     appVersion: 1.31.10-alpine
     created: "2026-11-27T03:52:41.295206116Z"
     description: A Helm Chart for a website
@@ -7314,4 +7328,4 @@ entries:
     urls:
     - https://github.com/barrelmaker97/charts/releases/download/website-0.1.0/website-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T12:44:55.091024788Z"
+generated: "2026-12-10T03:29:36.16742322Z"
