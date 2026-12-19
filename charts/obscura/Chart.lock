@@ -1,12 +1,12 @@
 dependencies:
 - name: postgresql
   repository: https://charts.bitnami.com/bitnami
-  version: 18.12.28
+  version: 18.12.34
 - name: rustfs
   repository: https://charts.rustfs.com
-  version: 1.0.7
+  version: 1.1.0
 - name: valkey
   repository: https://valkey.io/valkey-helm/
   version: 0.12.1
-digest: sha256:f462198d82d387c952822102c5fd2eb34b475974fa4fb18e5a5e3acd2f4af5a6
-generated: "2026-11-26T16:15:48.224949628Z"
+digest: sha256:5df72cf6146bb8bf32d4fa23ea3796c9b805230db85942c58010f8d4403dea7c
+generated: "2026-12-19T01:12:57.454800341Z"
