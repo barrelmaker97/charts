@@ -4023,6 +4023,33 @@ entries:
     version: 0.1.1
   obscura:
   - apiVersion: v2
+    appVersion: 0.13.0
+    created: "2026-12-22T17:18:12.387631252Z"
+    dependencies:
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: ~18.12.0
+    - condition: rustfs.enabled
+      name: rustfs
+      repository: https://charts.rustfs.com
+      version: 1.1.0
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://valkey.io/valkey-helm/
+      version: ~0.12.0
+    description: A Helm chart for Obscura Server
+    digest: e5b6ebf1826fb49d48a59208eb605af0af60ea81154839d9b1d68dbc1397ade5
+    maintainers:
+    - email: nolancooper97@gmail.com
+      name: barrelmaker97
+      url: barrelmaker.dev
+    name: obscura
+    type: application
+    urls:
+    - https://github.com/barrelmaker97/charts/releases/download/obscura-3.0.4/obscura-3.0.4.tgz
+    version: 3.0.4
+  - apiVersion: v2
     appVersion: 0.12.0
     created: "2026-12-19T01:55:57.270191825Z"
     dependencies:
@@ -7369,4 +7396,4 @@ entries:
     urls:
     - https://github.com/barrelmaker97/charts/releases/download/website-0.1.0/website-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-22T01:19:28.449066457Z"
+generated: "2026-12-22T17:18:12.388426179Z"
