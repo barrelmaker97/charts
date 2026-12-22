@@ -3,7 +3,7 @@ apiVersion: v2
 name: obscura
 description: A Helm chart for Obscura Server
 type: application
-version: 3.0.4
+version: 3.1.0
 # renovate: image=ghcr.io/obscura-messaging/obscura-server
 appVersion: 0.13.0
 maintainers:

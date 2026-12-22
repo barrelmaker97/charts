@@ -287,7 +287,22 @@ fcm-credentials-json
 {{- end }}
 
 {{/*
-Validate the JWT and FCM Secret configuration
+Get the Secret and key containing the APNs .p8 Auth Key PEM
+*/}}
+{{- define "obscura.apnsSecretName" -}}
+{{- .Values.obscura.apns.existingSecret.name | default (printf "%s-secret" (include "obscura.fullname" .)) -}}
+{{- end }}
+
+{{- define "obscura.apnsSecretKey" -}}
+{{- if .Values.obscura.apns.existingSecret.name -}}
+{{- .Values.obscura.apns.existingSecret.key -}}
+{{- else -}}
+apns-auth-key-p8
+{{- end -}}
+{{- end }}
+
+{{/*
+Validate the JWT, FCM, and APNs Secret configuration
 */}}
 {{- define "obscura.validateSecretConfiguration" -}}
 {{- $auth := .Values.obscura.auth -}}
@@ -304,6 +319,13 @@ Validate the JWT and FCM Secret configuration
 {{- if and $fcm.existingSecret.name (not $fcm.existingSecret.key) -}}
 {{- fail "obscura.fcm.existingSecret.key is required when obscura.fcm.existingSecret.name is set" -}}
 {{- end -}}
+{{- $apns := .Values.obscura.apns -}}
+{{- if and $apns.keyPem $apns.existingSecret.name -}}
+{{- fail "obscura.apns.keyPem and obscura.apns.existingSecret.name are mutually exclusive" -}}
+{{- end -}}
+{{- if and $apns.existingSecret.name (not $apns.existingSecret.key) -}}
+{{- fail "obscura.apns.existingSecret.key is required when obscura.apns.existingSecret.name is set" -}}
+{{- end -}}
 {{- end }}
 
 {{/*
@@ -311,6 +333,15 @@ Check if FCM is configured (projectId plus credentialsJson or existingSecret.nam
 */}}
 {{- define "obscura.fcmEnabled" -}}
 {{- if and .Values.obscura.fcm.projectId (or .Values.obscura.fcm.credentialsJson .Values.obscura.fcm.existingSecret.name) -}}
+true
+{{- end -}}
+{{- end }}
+
+{{/*
+Check if APNs is configured (keyId, teamId, bundleId, plus keyPem or existingSecret.name)
+*/}}
+{{- define "obscura.apnsEnabled" -}}
+{{- if and .Values.obscura.apns.keyId .Values.obscura.apns.teamId .Values.obscura.apns.bundleId (or .Values.obscura.apns.keyPem .Values.obscura.apns.existingSecret.name) -}}
 true
 {{- end -}}
 {{- end }}

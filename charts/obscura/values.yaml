@@ -152,6 +152,26 @@ obscura:
     # Time-to-live for FCM push notifications in seconds (default: 1 week)
     ttlSecs: 604800
 
+  # APNs (Apple Push Notification service) configuration
+  # Set keyId, teamId, bundleId, and either keyPem or existingSecret.name to
+  # enable Direct APNs push notifications for iOS.
+  apns:
+    # 10-character Apple APNs Auth Key ID
+    keyId: ""
+    # Apple Developer Team ID
+    teamId: ""
+    # iOS app bundle identifier (apns-topic)
+    bundleId: ""
+    # Use Apple's sandbox APNs endpoint instead of production
+    sandbox: false
+    # Raw PEM content of the Apple APNs .p8 Auth Key
+    keyPem: ""
+    existingSecret:
+      name: ""
+      key: "apns-auth-key-p8"
+    # Time-to-live for APNs push notifications in seconds (default: 1 week)
+    ttlSecs: 604800
+
   # Telemetry configuration
   telemetry:
     # OTLP Endpoint for traces and metrics (e.g. http://otel-collector:4317)

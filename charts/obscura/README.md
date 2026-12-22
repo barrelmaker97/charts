@@ -74,6 +74,13 @@ obscura:
     existingSecret:
       name: obscura-secrets
       key: fcm-credentials-json
+  apns:
+    keyId: ABCDEF1234
+    teamId: TEAMID1234
+    bundleId: dev.barrelmaker.obscura
+    existingSecret:
+      name: obscura-secrets
+      key: apns-auth-key-p8
 ```
 
 When upgrading to chart version `3.0.0`, supply an explicit JWT secret if you
