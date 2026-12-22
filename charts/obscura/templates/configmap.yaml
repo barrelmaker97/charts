@@ -83,3 +83,11 @@ data:
   OBSCURA_FCM_CREDENTIALS_FILE: "/etc/obscura/fcm/credentials.json"
   OBSCURA_FCM_TTL_SECS: {{ .Values.obscura.fcm.ttlSecs | quote }}
   {{- end }}
+  {{- if include "obscura.apnsEnabled" . }}
+  OBSCURA_APNS_KEY_ID: {{ .Values.obscura.apns.keyId | quote }}
+  OBSCURA_APNS_TEAM_ID: {{ .Values.obscura.apns.teamId | quote }}
+  OBSCURA_APNS_KEY_FILE: "/etc/obscura/apns/AuthKey.p8"
+  OBSCURA_APNS_BUNDLE_ID: {{ .Values.obscura.apns.bundleId | quote }}
+  OBSCURA_APNS_SANDBOX: {{ .Values.obscura.apns.sandbox | quote }}
+  OBSCURA_APNS_TTL_SECS: {{ .Values.obscura.apns.ttlSecs | quote }}
+  {{- end }}

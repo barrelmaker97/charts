@@ -116,11 +116,18 @@ spec:
                 secretKeyRef:
                   name: {{ include "obscura.storageCredentialsSecretName" . | quote }}
                   key: {{ include "obscura.storageSecretKeyName" . | quote }}
-          {{- if include "obscura.fcmEnabled" . }}
+          {{- if or (include "obscura.fcmEnabled" .) (include "obscura.apnsEnabled" .) }}
           volumeMounts:
+            {{- if include "obscura.fcmEnabled" . }}
             - name: fcm-credentials
               mountPath: /etc/obscura/fcm
               readOnly: true
+            {{- end }}
+            {{- if include "obscura.apnsEnabled" . }}
+            - name: apns-credentials
+              mountPath: /etc/obscura/apns
+              readOnly: true
+            {{- end }}
           {{- end }}
           ports:
             - name: http
@@ -139,7 +146,7 @@ spec:
               port: mgmt
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-      {{- if or .Values.rustfs.enabled (include "obscura.fcmEnabled" .) }}
+      {{- if or .Values.rustfs.enabled (include "obscura.fcmEnabled" .) (include "obscura.apnsEnabled" .) }}
       volumes:
         {{- if .Values.rustfs.enabled }}
         - name: mc-config
@@ -152,6 +159,14 @@ spec:
             items:
               - key: {{ include "obscura.fcmSecretKey" . | quote }}
                 path: credentials.json
+        {{- end }}
+        {{- if include "obscura.apnsEnabled" . }}
+        - name: apns-credentials
+          secret:
+            secretName: {{ include "obscura.apnsSecretName" . | quote }}
+            items:
+              - key: {{ include "obscura.apnsSecretKey" . | quote }}
+                path: AuthKey.p8
         {{- end }}
       {{- end }}
       {{- with .Values.nodeSelector }}
