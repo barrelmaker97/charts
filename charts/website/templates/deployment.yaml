@@ -65,10 +65,6 @@ spec:
             httpGet:
               path: /
               port: health
-          readinessProbe:
-            httpGet:
-              path: /
-              port: health
           resources:
             {{- toYaml .Values.gitSync.resources | nindent 12 }}
       containers:
@@ -93,11 +89,11 @@ spec:
               mountPath: /tmp
           livenessProbe:
             httpGet:
-              path: /
+              path: /healthz
               port: http
           readinessProbe:
             httpGet:
-              path: /
+              path: /healthz
               port: http
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
