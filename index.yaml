@@ -2131,6 +2131,20 @@ entries:
     version: 0.1.1
   minecraft:
   - apiVersion: v2
+    appVersion: 2026.12.2-java25-alpine
+    created: "2026-12-29T15:46:15.199119467Z"
+    description: A Helm Chart for Minecraft
+    digest: f46b7d0f7cfe5e96e3ad2e97a044eb3e61516e0c4274a25900b20ea719279442
+    maintainers:
+    - email: nolancooper97@gmail.com
+      name: barrelmaker97
+      url: barrelmaker.dev
+    name: minecraft
+    type: application
+    urls:
+    - https://github.com/barrelmaker97/charts/releases/download/minecraft-0.13.7/minecraft-0.13.7.tgz
+    version: 0.13.7
+  - apiVersion: v2
     appVersion: 2026.12.1-java25-alpine
     created: "2026-12-22T23:20:29.660937054Z"
     description: A Helm Chart for Minecraft
@@ -7478,4 +7492,4 @@ entries:
     urls:
     - https://github.com/barrelmaker97/charts/releases/download/website-0.1.0/website-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-29T00:59:57.725031895Z"
+generated: "2026-12-29T15:46:15.19972063Z"
